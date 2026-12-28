@@ -30,5 +30,4 @@ Abseil Hash Libs: ```cd src && git clone https://github.com/abseil/abseil-cpp.gi
     - https://google.github.io/googletest/primer.html  
 - C/C++, Rust
     - https://embeddedartistry.com/blog/2017/05/05/header-guards/
-    - https://www.geeksforgeeks.org/c/tcp-server-client-implementation-in-c/
-- 
+    - https://www.geeksforgeeks.org/c/tcp-server-client-implementation-in-
