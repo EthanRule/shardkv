@@ -1,8 +1,7 @@
 # ShardKV  
 Modern C++ 23 Sharded KV Store for 64-bit systems.
 
-
-### Dependancies
+### Dependencies
 OS: ```Linux (WSL)```  
 Ready: ```sudo apt update```  
 Compiler: ```sudo apt install clang```  
@@ -14,7 +13,6 @@ Abseil Hash Libs: ```cd src && git clone https://github.com/abseil/abseil-cpp.gi
 #### Rebuild & Run
 ```./rebuild_run.sh```  
   
-
 #### Inspirations
 
 - https://github.com/redis/redis  
@@ -32,5 +30,4 @@ Abseil Hash Libs: ```cd src && git clone https://github.com/abseil/abseil-cpp.gi
     - https://google.github.io/googletest/primer.html  
 - C/C++, Rust
     - https://embeddedartistry.com/blog/2017/05/05/header-guards/
-    - https://www.geeksforgeeks.org/c/tcp-server-client-implementation-in-c/
-- 
+    - https://www.geeksforgeeks.org/c/tcp-server-client-implementation-in-
