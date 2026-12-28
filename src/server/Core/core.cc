@@ -12,29 +12,19 @@
 #define SA struct sockaddr
 
 // Function designed for chat between client and server.
-void func(int connfd)
+void func(int client_connection)
 {
-    char buff[MAX];
-    int n;
-    // infinite loop for chat
+    char buffer[MAX];
+
     for (;;) {
-        bzero(buff, MAX);
-
-        // read the message from client and copy it in buffer
-        read(connfd, buff, sizeof(buff));
-        // print buffer which contains the client contents
-        printf("From client: %s\t To client : ", buff);
-        bzero(buff, MAX);
-        n = 0;
-        // copy server message in the buffer
-        while ((buff[n++] = getchar()) != '\n');
-
-        // and send that buffer to client, this needs to be in the expected format of a get request body
-        write(connfd, buff, sizeof(buff));
-
-        // if msg contains "Exit" then server exit and chat ended.
-        if (strncmp("exit", buff, 4) == 0) {
-            printf("Server Exit...\n");
+        bzero(buffer, MAX);
+        read(client_connection, buffer, sizeof(buffer));
+        bzero(buffer, MAX);
+        int n = 0;
+        while ((buffer[n++] = getchar()) != '\n');
+        write(client_connection, buffer, sizeof(buffer));
+        if (strncmp("exit", buffer, 4) == 0) {
+            std::cout << "Server Exit..." << "\n";
             break;
         }
     }
@@ -45,14 +35,9 @@ void Core::run() {
     socklen_t len;
     struct sockaddr_in6 servaddr, cli;
 
-    // socket create and verification
     sockfd = socket(AF_INET6, SOCK_STREAM, 0);
-    if (sockfd == -1) {
-        printf("socket creation failed...\n");
-        exit(0);
-    } else {
-        printf("Socket successfuilly created..\n");
-    }
+    assert(sockfd != -1 && "socket creation failed");
+
     bzero(&servaddr, sizeof(servaddr));
 
     // assign IP, PORT

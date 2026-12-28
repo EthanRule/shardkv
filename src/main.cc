@@ -4,8 +4,8 @@ using namespace std;
 
 int main(void) {
     // cout << "Hello World." << endl;
-    // CommandLineInterface commandLineInterface;
-    // commandLineInterface.run();
+    CommandLineInterface commandLineInterface;
+    commandLineInterface.run();
     Core core;
     core.run();
     return 0;

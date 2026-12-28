@@ -102,6 +102,12 @@ public:
     
     // Returns a pointer to the start of the table.
     const slot_type* GetHashTablePairs() const {
+
+        std::unordered_set<std::string> keys;
+        for (size_t i = 1; i < capacity; ++i) {
+            keys.insert({"key" + std::to_string(i)});
+        }
+
         std::cout << "START" << std::endl;
         const slot_type* start = this->slots;
         for (size_t i {}; i < capacity; ++i) {

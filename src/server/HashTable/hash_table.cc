@@ -98,8 +98,8 @@ void HashTable::Insert(std::string key, std::string value) {
     bool inserted_val = false;
 
     while(jumps < max_jumps) {
-        std::cout << "jumping: " << jumps << " times, and checking 16 slots from: " << slot << std::endl;
-        std::cout << "Group range: " << slot << " - " << slot + 15 << std::endl;
+        // std::cout << "jumping: " << jumps << " times, and checking 16 slots from: " << slot << std::endl;
+        // std::cout << "Group range: " << slot << " - " << slot + 15 << std::endl;
         for (size_t i = slot; i < slot + kWidth; ++i) {
             if (ctrl[i] == kEmpty) {
 
